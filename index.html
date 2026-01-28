@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高橋名人チャレンジ - 16連射を超えろ！</title>
+    <meta name="description" content="伝説の16連射を目指せ！1秒、10秒、ボタン切り替えの3つのモードで連打力を測定するゲームです。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>高橋名人チャレンジ</h1>
+            <p class="subtitle">16連射の伝説に挑め</p>
+        </header>
+
+        <main id="game-container">
+            <!-- モード選択画面 -->
+            <section id="menu-screen" class="screen active">
+                <div class="mode-grid">
+                    <button class="mode-card" data-mode="1sec">
+                        <span class="mode-title">1秒間モード</span>
+                        <span class="mode-desc">瞬発力を測定</span>
+                    </button>
+                    <button class="mode-card" data-mode="10sec">
+                        <span class="mode-title">10秒間モード</span>
+                        <span class="mode-desc">持久力を測定</span>
+                    </button>
+                    <button class="mode-card" data-mode="switch">
+                        <span class="mode-title">切り替えモード</span>
+                        <span class="mode-desc">反射神経を測定</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- カウントダウン画面 -->
+            <section id="countdown-screen" class="screen">
+                <div id="countdown-number">3</div>
+            </section>
+
+            <!-- ゲームプレイ画面 -->
+            <section id="play-screen" class="screen">
+                <div class="game-hud">
+                    <div class="timer-display">TIME: <span id="timer">0.00</span></div>
+                    <div class="count-display">SHOTS: <span id="counter">0</span></div>
+                </div>
+                <div id="target-area">
+                    <div id="target-key">SPACE</div>
+                    <div class="instruction">ボタンを連打せよ！</div>
+                </div>
+                <div id="hit-effects"></div>
+            </section>
+
+            <!-- 結果画面 -->
+            <section id="result-screen" class="screen">
+                <div class="result-content">
+                    <h2>RESULT</h2>
+                    <div class="final-score"><span id="result-count">0</span>回</div>
+                    <div class="average-speed"><span id="result-speed">0.0</span> shots/sec</div>
+                    <div class="rank-display">RANK: <span id="rank-text">-</span></div>
+                    <button id="retry-btn" class="primary-btn">もう一度挑戦</button>
+                    <button id="back-to-menu-btn" class="secondary-btn">メニューに戻る</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 連射測定委員会</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
